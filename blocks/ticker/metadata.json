@@ -1,0 +1,41 @@
+{
+  "variantName": "ticker",
+  "baseBlock": "ticker",
+  "version": "1.0.0",
+  "created": "2026-07-15T13:12:00.000Z",
+  "isNewBlock": true,
+  "variantsAsClasses": [],
+  "sourceContext": {
+    "originUrl": "https://wknd-adventures.com/",
+    "originPage": "landing-page homepage",
+    "blockPosition": "middle"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "accent",
+    "density": "compact",
+    "purpose": "marquee",
+    "imagePattern": "noimg"
+  },
+  "contentPattern": {
+    "structure": "list of short category words",
+    "buttonCount": 0,
+    "imageCount": 0
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "scrolling keyword/category strips",
+      "decorative marquee bands between sections",
+      "brand/category tickers"
+    ],
+    "notSuitableFor": [
+      "essential content (decorative, animated)",
+      "long-form text"
+    ]
+  },
+  "notes": "Brand-new block. No Block Collection or boilerplate equivalent for a scrolling marquee. Authored as a simple word list; JS builds a seamless looping track and respects prefers-reduced-motion.",
+  "usage": {
+    "pagesUsing": ["/index"],
+    "reuseCount": 1,
+    "lastUsed": "2026-07-15T13:12:00.000Z"
+  }
+}

@@ -1,8 +1,30 @@
-import { getMetadata } from '../../scripts/aem.js';
-import { loadFragment } from '../fragment/fragment.js';
+import { getMetadata, decorateIcons } from '../../scripts/aem.js';
 
 // media query match that indicates mobile/tablet width
 const isDesktop = window.matchMedia('(min-width: 900px)');
+
+/**
+ * Loads the nav content fragment. Tries the local preview path first
+ * (aem up --html-folder content), then the DA/EDS production path.
+ * @returns {Promise<Element|null>} a container element holding the fragment sections
+ */
+async function loadNavFragment() {
+  const navMeta = getMetadata('nav');
+  const navPath = navMeta ? new URL(navMeta, window.location).pathname : '/nav';
+  const candidates = ['/content/nav.plain.html', `${navPath}.plain.html`];
+  for (let i = 0; i < candidates.length; i += 1) {
+    // eslint-disable-next-line no-await-in-loop
+    const resp = await fetch(candidates[i]);
+    if (resp.ok) {
+      // eslint-disable-next-line no-await-in-loop
+      const html = await resp.text();
+      const container = document.createElement('div');
+      container.innerHTML = html;
+      return container;
+    }
+  }
+  return null;
+}
 
 function closeOnEscape(e) {
   if (e.code === 'Escape') {
@@ -114,15 +136,15 @@ function toggleMenu(nav, navSections, forceExpanded = null) {
  */
 export default async function decorate(block) {
   // load nav as fragment
-  const navMeta = getMetadata('nav');
-  const navPath = navMeta ? new URL(navMeta, window.location).pathname : '/nav';
-  const fragment = await loadFragment(navPath);
+  const fragment = await loadNavFragment();
 
   // decorate nav DOM
   block.textContent = '';
   const nav = document.createElement('nav');
   nav.id = 'nav';
-  while (fragment.firstElementChild) nav.append(fragment.firstElementChild);
+  if (fragment) {
+    while (fragment.firstElementChild) nav.append(fragment.firstElementChild);
+  }
 
   const classes = ['brand', 'sections', 'tools'];
   classes.forEach((c, i) => {
@@ -130,8 +152,18 @@ export default async function decorate(block) {
     if (section) section.classList.add(`nav-${c}`);
   });
 
+  // Convert any :icon-name: text tokens into span.icon elements (the local
+  // fetch does not run the backend token->span conversion), then decorate them
+  // into <img> elements. This renders the :wknd-logo: brand mark.
+  nav.querySelectorAll('a, p, li').forEach((el) => {
+    if (el.children.length === 0 && /:[a-z0-9-]+:/i.test(el.textContent)) {
+      el.innerHTML = el.innerHTML.replace(/:([a-z0-9-]+):/gi, '<span class="icon icon-$1"></span>');
+    }
+  });
+  decorateIcons(nav);
+
   const navBrand = nav.querySelector('.nav-brand');
-  const brandLink = navBrand.querySelector('.button');
+  const brandLink = navBrand && navBrand.querySelector('.button');
   if (brandLink) {
     brandLink.className = '';
     brandLink.closest('.button-container').className = '';
@@ -139,8 +171,47 @@ export default async function decorate(block) {
 
   const navSections = nav.querySelector('.nav-sections');
   if (navSections) {
+    // The raw fragment is not run through decorateSections, so wrap its
+    // top-level content in a .default-content-wrapper — the styling and the
+    // dropdown selectors below both expect that wrapper.
+    if (!navSections.querySelector(':scope > .default-content-wrapper')) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'default-content-wrapper';
+      while (navSections.firstChild) wrapper.append(navSections.firstChild);
+      navSections.append(wrapper);
+    }
     navSections.querySelectorAll(':scope .default-content-wrapper > ul > li').forEach((navSection) => {
-      if (navSection.querySelector('ul')) navSection.classList.add('nav-drop');
+      const panel = navSection.querySelector(':scope > ul');
+      if (panel) navSection.classList.add('nav-drop');
+
+      // A megamenu panel that contains a label-only item (a bare-text <li> with
+      // no link) is a "split" panel: the leading link items form a left column,
+      // the label + the items after it form a right zone. This mirrors the
+      // source's Stories panel (page links | "Recent from the Field" articles).
+      if (panel) {
+        const items = [...panel.querySelectorAll(':scope > li')];
+        const labelIndex = items.findIndex((li) => !li.querySelector('a') && li.textContent.trim());
+        if (labelIndex > 0) {
+          navSection.classList.add('nav-drop-split');
+          const pages = document.createElement('li');
+          pages.className = 'nav-megamenu-pages';
+          const pagesList = document.createElement('ul');
+          items.slice(0, labelIndex).forEach((li) => pagesList.append(li));
+          pages.append(pagesList);
+
+          const articles = document.createElement('li');
+          articles.className = 'nav-megamenu-articles';
+          const label = items[labelIndex];
+          label.classList.add('nav-megamenu-section-label');
+          const articlesList = document.createElement('ul');
+          items.slice(labelIndex + 1).forEach((li) => articlesList.append(li));
+          articles.append(label, articlesList);
+
+          panel.textContent = '';
+          panel.append(pages, articles);
+        }
+      }
+
       navSection.addEventListener('click', () => {
         if (isDesktop.matches) {
           const expanded = navSection.getAttribute('aria-expanded') === 'true';

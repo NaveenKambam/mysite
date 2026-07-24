@@ -1,20 +1,118 @@
 footer {
-  background-color: var(--light-color);
-  font-size: var(--body-font-size-xs);
+  background-color: var(--dark-color);
+  color: var(--text-on-dark);
 }
 
-footer .footer > div {
-  margin: auto;
+footer .footer-inner {
   max-width: 1200px;
-  padding: 40px 24px 24px;
+  margin: auto;
+  padding: 48px 24px;
 }
 
-footer .footer p {
+/* Top area: brand + link columns */
+footer .footer-top {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+footer .footer-col p {
+  margin: 0 0 8px;
+  color: rgb(153 153 153);
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+footer .footer-col h4 {
+  margin: 0 0 16px;
+  color: var(--text-on-dark);
+  font-family: var(--heading-font-family);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+footer .footer-col ul {
   margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+footer .footer-col li {
+  margin: 0;
+  line-height: 1.6;
+}
+
+footer .footer-col a {
+  color: rgb(153 153 153);
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+footer .footer-col a:hover {
+  color: var(--text-on-dark);
+  text-decoration: none;
+}
+
+/* Bottom bar */
+footer .footer-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid #3d4f45;
+}
+
+footer .footer-bottom p {
+  margin: 0;
+  color: rgb(153 153 153);
+  font-family: var(--body-font-family);
+  font-size: 14px;
+}
+
+/* Brand wordmark (first paragraph of the brand column) */
+footer .footer-brand p:first-child {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-on-dark);
+  font-family: var(--heading-font-family);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-bottom: 12px;
+}
+
+/* Brand logo mark — the source SVG uses fill:currentColor (white on the dark
+   footer); rendered as an <img> we invert it to white with a filter. */
+footer .footer-brand .icon-wknd-logo {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+}
+
+footer .footer-brand .icon-wknd-logo img {
+  width: 32px;
+  height: 32px;
+  filter: brightness(0) invert(1);
 }
 
 @media (width >= 900px) {
-  footer .footer > div {
-    padding: 40px 32px 24px;
+  footer .footer-inner {
+    padding: 64px 32px;
+  }
+
+  footer .footer-top {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  footer .footer-bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
   }
 }

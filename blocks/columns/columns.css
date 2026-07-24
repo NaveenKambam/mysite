@@ -1,3 +1,6 @@
+/* ==========================================================================
+ * Columns block — base (EDS boilerplate)
+ * ======================================================================== */
 .columns > div {
   display: flex;
   flex-direction: column;
@@ -29,5 +32,251 @@
   .columns > div > div {
     flex: 1;
     order: unset;
+  }
+}
+
+/* ==========================================================================
+ * Variant: FEATURED SPLIT
+ * Large rounded image beside a text column (orange pill tag, big Syncopate
+ * heading, muted paragraph, ink pill "Read the Story" link). Beige section.
+ * Homepage "featured story" and destinations featured.
+ * ======================================================================== */
+.columns.columns-featured > div {
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* rounded image column */
+.columns.columns-featured .columns-img-col {
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.columns.columns-featured .columns-img-col img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* text column stacks vertically; link pushed to the bottom on desktop */
+.columns.columns-featured .columns-featured-body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* eyebrow / tag pill (leading plain paragraph before the heading) */
+.columns.columns-featured .columns-featured-eyebrow {
+  display: inline-flex;
+  align-self: flex-start;
+  margin: 0 0 12px;
+  border-radius: 9999px;
+  padding: 5px 8px 3px;
+  background-color: var(--accent-color);
+  color: var(--text-on-dark);
+  font-family: var(--heading-font-family);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 1.6;
+}
+
+.columns.columns-featured .columns-featured-body h2 {
+  margin: 16px 0 12px;
+  font-size: var(--heading-font-size-xl);
+  line-height: 1.1;
+  color: var(--text-color);
+}
+
+.columns.columns-featured .columns-featured-text {
+  margin: 0 0 16px;
+  color: rgb(122 138 128);
+  font-size: var(--body-font-size-m);
+  line-height: 1.6;
+}
+
+/* "Read the Story" link: ink pill, right-aligned above a hairline divider.
+   Styled directly since EDS may not decorate it as a .button (depends on the
+   link title matching the text). */
+.columns.columns-featured .columns-featured-cta {
+  margin: 0;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid rgb(221 216 207);
+  text-align: right;
+}
+
+.columns.columns-featured .columns-featured-cta a:any-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  border: 2px solid var(--text-color);
+  border-radius: 9999px;
+  padding: 12px 32px;
+  background-color: var(--text-color);
+  color: var(--text-on-dark);
+  font-family: var(--heading-font-family);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.columns.columns-featured .columns-featured-cta a:hover {
+  border-color: var(--accent-color);
+  background-color: var(--accent-color);
+  color: var(--text-on-dark);
+  text-decoration: none;
+}
+
+@media (width >= 900px) {
+  .columns.columns-featured > div {
+    gap: 48px;
+    align-items: stretch;
+  }
+
+  .columns.columns-featured > div > div {
+    flex: 1;
+  }
+}
+
+/* ==========================================================================
+ * Variant: NUMBERED STEPS ("How We Work")
+ * Repeating rows: a large accent-orange Syncopate numeral beside an h3 + long
+ * paragraph. Each row carries a thin orange divider on top. Beige section.
+ * ======================================================================== */
+.columns.columns-steps {
+  display: flex;
+  flex-direction: column;
+}
+
+.columns.columns-steps > div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 20px;
+  align-items: start;
+  padding: 24px 0;
+  border-top: 1px solid var(--accent-color);
+}
+
+.columns.columns-steps .columns-step-number {
+  margin: 0;
+  font-family: var(--heading-font-family);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--accent-color);
+}
+
+.columns.columns-steps .columns-step-number p {
+  margin: 0;
+  font-size: 40px;
+  line-height: 1;
+}
+
+.columns.columns-steps .columns-step-body {
+  margin: 0;
+}
+
+.columns.columns-steps .columns-step-body h3 {
+  margin: 0 0 12px;
+  font-size: var(--heading-font-size-m);
+  line-height: 1.1;
+  color: var(--text-color);
+}
+
+.columns.columns-steps .columns-step-body p {
+  margin: 0 0 16px;
+  color: rgb(122 138 128);
+  font-size: var(--body-font-size-m);
+  line-height: 1.6;
+}
+
+.columns.columns-steps .columns-step-body p:last-child {
+  margin-bottom: 0;
+}
+
+@media (width >= 900px) {
+  .columns.columns-steps > div {
+    grid-template-columns: 80px 1fr;
+    gap: 48px;
+    padding: 32px 0;
+  }
+
+  .columns.columns-steps .columns-step-number p {
+    font-size: 56px;
+  }
+}
+
+/* ==========================================================================
+ * Variant: BLOG ASIDE ("What We Carried")
+ * A plain kit list (h3 + bulleted ul) in a narrow column beside a wider
+ * pull-quote column (orange left-border, italic body, orange attribution).
+ * Beige section.
+ * ======================================================================== */
+.columns.columns-aside > div {
+  gap: 24px;
+  align-items: center;
+}
+
+.columns.columns-aside .columns-aside-kit h3 {
+  margin: 0 0 12px;
+  font-size: var(--heading-font-size-l);
+  line-height: 1.1;
+  color: var(--text-color);
+}
+
+.columns.columns-aside .columns-aside-kit ul {
+  margin: 0;
+  padding-left: 24px;
+  list-style: disc outside;
+}
+
+.columns.columns-aside .columns-aside-kit li {
+  margin: 0 0 8px;
+  color: var(--text-color);
+  font-size: var(--body-font-size-s);
+  line-height: 1.6;
+}
+
+.columns.columns-aside .columns-aside-kit li:last-child {
+  margin-bottom: 0;
+}
+
+/* pull-quote */
+.columns.columns-aside .columns-aside-quote blockquote {
+  margin: 0;
+  padding-left: 24px;
+  border-left: 4px solid var(--accent-color);
+}
+
+.columns.columns-aside .columns-aside-quote blockquote p:first-child {
+  margin: 0 0 16px;
+  color: rgb(61 79 69);
+  font-size: 20px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* attribution line (second paragraph, or a <cite>) */
+.columns.columns-aside .columns-aside-quote blockquote p:last-child,
+.columns.columns-aside .columns-aside-quote blockquote cite {
+  display: block;
+  margin: 0;
+  color: var(--accent-color);
+  font-family: var(--heading-font-family);
+  font-size: 12px;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+}
+
+@media (width >= 900px) {
+  .columns.columns-aside > div {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 24px;
   }
 }

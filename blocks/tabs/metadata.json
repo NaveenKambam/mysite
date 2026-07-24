@@ -1,0 +1,41 @@
+{
+  "variantName": "tabs",
+  "baseBlock": "tabs",
+  "version": "1.0.0",
+  "created": "2026-07-15T13:10:00.000Z",
+  "isNewBlock": true,
+  "variantsAsClasses": ["activity"],
+  "sourceContext": {
+    "originUrl": "https://wknd-adventures.com/",
+    "originPage": "landing-page homepage",
+    "blockPosition": "middle"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "spacious",
+    "purpose": "activity-tabs",
+    "imagePattern": "noimg"
+  },
+  "contentPattern": {
+    "structure": "tab label + tab content (each panel hosts a cards grid)",
+    "buttonCount": 4,
+    "imageCount": 0
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "activity/category switchers",
+      "tabbed card grids",
+      "landing pages grouping related stories by theme"
+    ],
+    "notSuitableFor": [
+      "single-panel content",
+      "content that must all be visible at once"
+    ]
+  },
+  "notes": "Block Collection Tabs block, not previously present in the project. Added at base name; the WKND homepage activity switcher uses the 'activity' class modifier and nests a cards (stories) grid inside each panel.",
+  "usage": {
+    "pagesUsing": ["/index"],
+    "reuseCount": 1,
+    "lastUsed": "2026-07-15T13:10:00.000Z"
+  }
+}

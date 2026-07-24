@@ -1,37 +1,205 @@
-.hero-container .hero-wrapper {
-  max-width: unset;
+/*
+ * Hero Block
+ *
+ * Full-bleed hero with a background image, a dark bottom-up gradient overlay,
+ * and white content on top. Two auto-detected variants share the same shell:
+ *   .hero-landing  — eyebrow pill + big h1 + lead paragraph + CTA button group
+ *   .hero-article  — eyebrow pill + big h1 + author byline (avatar + name + meta)
+ */
+
+/* Full-bleed: neutralise the section wrapper max-width / gutters / padding.
+   Selector matches the base `main > .section` specificity so the section
+   padding (64px 0) does not reintroduce a gap above/below the hero. */
+main > .section.hero-container {
+  margin: 0;
   padding: 0;
 }
 
-.hero {
+.hero-container .hero-wrapper {
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.hero.block {
   position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
-}
-
-.hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
-}
-
-.hero picture {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  object-fit: cover;
+  display: flex;
   box-sizing: border-box;
+  align-items: center;
+  min-height: 548px;
+  padding: 32px 16px;
+  overflow: hidden;
+  color: #fff;
 }
 
-.hero img {
-  object-fit: cover;
+/* Background image + dark overlay live behind the content. */
+.hero.block .hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  margin: 0;
+}
+
+.hero.block .hero-bg picture {
+  display: block;
   width: 100%;
   height: 100%;
 }
 
+.hero.block .hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero.block .hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    rgb(0 0 0 / 75%) 0%,
+    rgb(0 0 0 / 45%) 40%,
+    rgb(0 0 0 / 25%) 100%
+  );
+}
+
+/* Content column: left-aligned, capped to the site content width. */
+.hero.block .hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+/* Eyebrow: small orange pill in Syncopate caps. */
+.hero.block .hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  border-radius: 9999px;
+  padding: 5px 8px 3px;
+  background-color: var(--accent-color);
+  color: #fff;
+  font-family: var(--heading-font-family);
+  font-size: 10.4px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.52px;
+}
+
+.hero.block h1 {
+  margin: 16px 0 24px;
+  color: #fff;
+  font-size: 32px;
+  line-height: 1.1;
+  letter-spacing: -0.64px;
+}
+
+/* --- Landing variant --- */
+.hero.block .hero-lead {
+  margin: 0 0 24px;
+  max-width: 640px;
+  color: rgb(255 255 255 / 85%);
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+.hero.block .hero-buttons {
+  display: flex;
+  flex-flow: column wrap;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.hero.block .hero-buttons p {
+  margin: 0;
+}
+
+.hero.block .hero-buttons a.button:any-link {
+  width: 100%;
+}
+
+/* Ghost / secondary CTA over the photo. */
+.hero.block .hero-buttons a.button.secondary:any-link {
+  border-color: rgb(255 255 255 / 50%);
+  background-color: transparent;
+  color: #fff;
+}
+
+.hero.block .hero-buttons a.button.secondary:hover,
+.hero.block .hero-buttons a.button.secondary:focus-visible {
+  border-color: var(--accent-color);
+  background-color: var(--accent-color);
+  color: var(--text-color);
+}
+
+/* --- Article variant --- */
+.hero.block .hero-byline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 24px;
+  padding-top: 12px;
+  border-top: 1px solid rgb(221 216 207 / 60%);
+}
+
+.hero.block .hero-byline-avatar {
+  flex: 0 0 auto;
+  width: 80px;
+  height: 80px;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.hero.block .hero-byline-avatar picture,
+.hero.block .hero-byline-avatar img {
+  display: block;
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+}
+
+.hero.block .hero-byline-name {
+  margin: 0;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.32px;
+}
+
+.hero.block .hero-byline-meta {
+  margin: 0;
+  color: rgb(255 255 255 / 70%);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.42px;
+}
+
+/* --- Desktop --- */
 @media (width >= 900px) {
-  .hero {
-    padding: 40px 32px;
+  .hero.block {
+    min-height: 585px;
+    padding: 64px 24px;
+  }
+
+  .hero.block.hero-article {
+    min-height: 495px;
+  }
+
+  .hero.block h1 {
+    font-size: 56px;
+    letter-spacing: -1.12px;
+  }
+
+  .hero.block .hero-buttons {
+    flex-direction: row;
+  }
+
+  .hero.block .hero-buttons a.button:any-link {
+    width: auto;
   }
 }

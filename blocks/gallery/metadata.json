@@ -1,0 +1,41 @@
+{
+  "variantName": "gallery",
+  "baseBlock": "gallery",
+  "version": "1.0.0",
+  "created": "2026-07-15T13:13:00.000Z",
+  "isNewBlock": true,
+  "variantsAsClasses": ["wide"],
+  "sourceContext": {
+    "originUrl": "https://wknd-adventures.com/",
+    "originPage": "landing-page homepage 'In the Field' + about.html + blog-article 'In the Field'",
+    "blockPosition": "bottom"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "inverse",
+    "density": "spacious",
+    "purpose": "image-gallery",
+    "imagePattern": "large"
+  },
+  "contentPattern": {
+    "structure": "one image per row; optional wide marker",
+    "buttonCount": 0,
+    "imageCount": 4
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "images-only galleries",
+      "photo grids with occasional full-width images",
+      "'in the field' / editorial photo strips"
+    ],
+    "notSuitableFor": [
+      "cards with titles/descriptions (use cards instead)",
+      "rotating carousels (use carousel)"
+    ]
+  },
+  "notes": "Brand-new block. Block Collection has no images-only gallery; Cards is image+text oriented. The 'wide' class modifier produces full-width images (homepage wide image + about.html gallery-img--wide).",
+  "usage": {
+    "pagesUsing": ["/index", "/about", "/blog/patagonia-trek"],
+    "reuseCount": 3,
+    "lastUsed": "2026-07-15T13:14:00.000Z"
+  }
+}

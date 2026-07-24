@@ -1,0 +1,157 @@
+/*
+ * Tabs — WKND "Browse by Activity"
+ * A horizontal tab menu above switchable panels. Each panel hosts a grid of
+ * story cards (image, category eyebrow, title, description) where the whole
+ * card is a link. Mirrors the standalone cards (stories) variant.
+ */
+
+/* ---------- tab menu ---------- */
+.tabs .tabs-list {
+  display: flex;
+  flex-direction: row;
+  gap: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 12px 0 0;
+  overflow-x: auto;
+}
+
+.tabs .tabs-list button {
+  flex: 0 0 auto;
+  margin: 0;
+  border: 0;
+  border-bottom: 4px solid transparent;
+  border-radius: 0;
+  padding: 8px 32px 8px 0;
+  margin-bottom: -1px;
+  background-color: transparent;
+  color: #c8c2b8;
+  font-family: var(--heading-font-family);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  text-align: left;
+  text-transform: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.tabs .tabs-list button:hover {
+  color: #7a8a80;
+}
+
+.tabs .tabs-list button[aria-selected='true'] {
+  border-bottom-color: var(--accent-color);
+  color: var(--text-color);
+  cursor: default;
+}
+
+/* ---------- panels ---------- */
+.tabs .tabs-panel {
+  margin: 0;
+  padding: 24px 0 0;
+  border: 0;
+}
+
+.tabs .tabs-panel[aria-hidden='true'] {
+  display: none;
+}
+
+/* ---------- card grid ---------- */
+.tabs .tabs-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (width >= 900px) {
+  .tabs .tabs-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.tabs .tabs-cards li {
+  margin: 0;
+}
+
+/* ---------- card (whole-card link) ---------- */
+.tabs .tabs-card {
+  display: block;
+  overflow: hidden;
+  border: 1px solid #ddd8cf;
+  border-radius: 20px;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tabs .tabs-card:hover {
+  border-color: #dad5cc;
+  background-color: var(--light-color);
+  box-shadow: 0 4px 20px rgb(0 0 0 / 8%);
+  text-decoration: none;
+}
+
+.tabs .tabs-card-image {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.tabs .tabs-card-image img,
+.tabs .tabs-card-image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tabs .tabs-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 16px;
+}
+
+/* category eyebrow — orange pill */
+.tabs .tabs-card-tag {
+  align-self: flex-start;
+  margin-top: 8px;
+  padding: 5px 8px 3px;
+  border-radius: 9999px;
+  background-color: var(--accent-color);
+  color: #fff;
+  font-family: var(--heading-font-family);
+  font-size: 10.4px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: none;
+  line-height: 1;
+}
+
+.tabs .tabs-card-body h3 {
+  margin: 0;
+  font-family: var(--heading-font-family);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.1;
+  text-transform: none;
+  color: var(--text-color);
+}
+
+.tabs .tabs-card-desc {
+  margin: 0;
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: #7a8a80;
+}

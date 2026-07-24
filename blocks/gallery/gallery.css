@@ -1,0 +1,66 @@
+/*
+ * Gallery Block — images-only responsive grid.
+ *
+ * "In the Field" layout: a 3-column grid of equal images with a trailing
+ * full-width wide image beneath. Values extracted from the source site:
+ *   grid gap 24px, grid image 280px tall, wide image 360px tall,
+ *   20px border-radius, object-fit: cover.
+ *
+ * Variant: gallery (wide) — every image spans full width.
+ */
+
+.gallery .gallery-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.gallery .gallery-item {
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.gallery .gallery-item picture {
+  display: block;
+}
+
+.gallery .gallery-item img {
+  display: block;
+  width: 100%;
+  height: 280px;
+  border-radius: 20px;
+  object-fit: cover;
+}
+
+/* Wide image: full grid width, taller crop. */
+.gallery .gallery-item-wide {
+  grid-column: 1 / -1;
+}
+
+.gallery .gallery-item-wide img {
+  height: 360px;
+}
+
+@media (width >= 900px) {
+  .gallery .gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/*
+ * Variant: gallery (wide)
+ * Every item is full-width — used for standalone hero feature photos.
+ */
+.gallery.wide .gallery-grid {
+  grid-template-columns: 1fr;
+}
+
+.gallery.wide .gallery-item img {
+  height: 360px;
+}

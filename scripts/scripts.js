@@ -10,6 +10,9 @@ import {
   loadSection,
   loadSections,
   loadCSS,
+  readBlockConfig,
+  toClassName,
+  toCamelCase,
 } from './aem.js';
 
 /**
@@ -19,14 +22,50 @@ import {
 function buildHeroBlock(main) {
   const h1 = main.querySelector('h1');
   const picture = main.querySelector('picture');
+  if (!h1 || !picture) return;
+  // Hero pattern: a leading background picture positioned before the h1.
   // eslint-disable-next-line no-bitwise
-  if (h1 && picture && (h1.compareDocumentPosition(picture) & Node.DOCUMENT_POSITION_PRECEDING)) {
-    // Check if h1 or picture is already inside a hero block
-    if (h1.closest('.hero') || picture.closest('.hero')) {
-      return; // Don't create a duplicate hero block
-    }
-    const section = document.createElement('div');
-    section.append(buildBlock('hero', { elems: [picture, h1] }));
+  const picBeforeH1 = h1.compareDocumentPosition(picture) & Node.DOCUMENT_POSITION_PRECEDING;
+  if (!picBeforeH1) return;
+  if (h1.closest('.hero') || picture.closest('.hero')) {
+    return; // already a hero block
+  }
+
+  // The hero content is the run of leading siblings in the first content block:
+  // <p><picture></p>, optional eyebrow <p>, <h1>, optional lead <p>, optional
+  // CTA <p>, and (article variant) an author byline <p> with an avatar picture
+  // after the h1. Collect from the picture's paragraph through the last node
+  // that belongs to the hero (stop at the next heading or block).
+  const pictureP = picture.closest('p') || picture.parentElement;
+  const container = pictureP.parentElement;
+  const contentNodes = [];
+  let node = pictureP.nextElementSibling;
+  let sawH1 = false;
+  while (node) {
+    const next = node.nextElementSibling;
+    // Stop when we hit another block or a second heading after the h1.
+    if (node.className && /-container$/.test(node.className)) break;
+    if (node.classList && node.classList.contains('section-metadata')) break;
+    if (sawH1 && /^H[1-6]$/.test(node.tagName)) break;
+    if (node.tagName === 'H1') sawH1 = true;
+    contentNodes.push(node);
+    node = next;
+  }
+
+  // Split into two rows: [background image] and [content]. hero.js reads the
+  // content row's inner div and auto-detects the landing vs article variant.
+  const bgRow = document.createElement('div');
+  bgRow.append(pictureP);
+  const contentRow = document.createElement('div');
+  contentNodes.forEach((n) => contentRow.append(n));
+
+  const block = buildBlock('hero', [[bgRow], [contentRow]]);
+  const section = document.createElement('div');
+  section.append(block);
+  if (container && container.parentElement) {
+    container.parentElement.prepend(section);
+    if (!container.childElementCount) container.remove();
+  } else {
     main.prepend(section);
   }
 }
@@ -41,6 +80,38 @@ async function loadFonts() {
   } catch (e) {
     // do nothing
   }
+}
+
+/**
+ * Builds the ticker block from its default-content marker. The importer flattens
+ * the ticker to a leading "Ticker" paragraph followed by one paragraph per word
+ * (a block table of plain-text cells does not survive md->DA conversion). This
+ * finds that marker and rebuilds the real .ticker block for ticker.js to decorate.
+ * @param {Element} main The container element
+ */
+function buildTickerBlock(main) {
+  // Runs before decorateSections, so the marker lives directly in a section div:
+  // <div><p>Ticker</p><p>Climbing</p>...</div>. Find the section whose first
+  // child is a "Ticker" paragraph.
+  const wrapper = [...main.querySelectorAll(':scope > div')].find((div) => {
+    const first = div.firstElementChild;
+    return first && first.tagName === 'P' && first.textContent.trim().toLowerCase() === 'ticker';
+  });
+  if (!wrapper) return;
+  const words = [...wrapper.querySelectorAll('p')]
+    .slice(1)
+    .map((p) => p.textContent.trim())
+    .filter(Boolean);
+  if (!words.length) return;
+
+  const rows = words.map((word) => {
+    const cell = document.createElement('div');
+    cell.textContent = word;
+    return [cell];
+  });
+  const block = buildBlock('ticker', rows);
+  wrapper.textContent = '';
+  wrapper.append(block);
 }
 
 /**
@@ -68,6 +139,7 @@ function buildAutoBlocks(main) {
     }
 
     buildHeroBlock(main);
+    buildTickerBlock(main);
   } catch (error) {
     // eslint-disable-next-line no-console
     console.error('Auto Blocking failed', error);
@@ -117,11 +189,37 @@ function decorateButtons(main) {
  * Decorates the main element.
  * @param {Element} main The main element
  */
+/**
+ * Applies Section Metadata blocks to their parent section as styles/attributes.
+ * Reads each ".section-metadata" block (key/value rows), sets the section's
+ * data-* attributes, and adds the "Style" value(s) as section classes, then
+ * removes the metadata block. Mirrors the standard EDS section-metadata behavior
+ * that this project's aem.js does not provide.
+ * @param {Element} main The main element
+ */
+function decorateSectionMetadata(main) {
+  main.querySelectorAll(':scope > .section .section-metadata').forEach((meta) => {
+    const section = meta.closest('.section');
+    const config = readBlockConfig(meta);
+    Object.keys(config).forEach((key) => {
+      const value = config[key];
+      if (key === 'style') {
+        value.split(',').map((s) => toClassName(s.trim())).filter(Boolean)
+          .forEach((s) => section.classList.add(s));
+      } else {
+        section.dataset[toCamelCase(key)] = value;
+      }
+    });
+    meta.parentElement.remove();
+  });
+}
+
 // eslint-disable-next-line import/prefer-default-export
 export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
+  decorateSectionMetadata(main);
   decorateBlocks(main);
   decorateButtons(main);
 }

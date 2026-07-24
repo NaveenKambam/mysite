@@ -1,0 +1,61 @@
+/*
+ * Ticker Block — full-bleed, continuously scrolling marquee of category words
+ * separated by accent-orange middots, framed by thin accent top/bottom rules.
+ * Values extracted from the source .ticker-strip computed styles.
+ */
+
+/* Full-bleed: neutralize the section wrapper max-width and horizontal padding
+ * so the strip runs edge to edge. */
+.ticker-container .ticker-wrapper {
+  max-width: unset;
+  margin: 0;
+  padding: 0;
+}
+
+.ticker {
+  overflow: hidden;
+  padding: 16px 0;
+  border-top: 1px solid var(--accent-color);
+  border-bottom: 1px solid var(--accent-color);
+  background-color: transparent;
+  white-space: nowrap;
+}
+
+.ticker .ticker-track {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  width: max-content;
+  animation: ticker-scroll 40s linear infinite;
+}
+
+.ticker .ticker-word {
+  color: var(--text-color);
+  font-family: var(--heading-font-family);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 32px;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+.ticker .ticker-sep {
+  color: var(--accent-color);
+  font-size: 32px;
+  line-height: 1;
+}
+
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker .ticker-track {
+    animation: none;
+  }
+}

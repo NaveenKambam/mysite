@@ -1,0 +1,41 @@
+{
+  "variantName": "accordion",
+  "baseBlock": "accordion",
+  "version": "1.0.0",
+  "created": "2026-07-15T13:10:00.000Z",
+  "isNewBlock": true,
+  "variantsAsClasses": ["faq"],
+  "sourceContext": {
+    "originUrl": "https://wknd-adventures.com/",
+    "originPage": "landing-page homepage + faq.html",
+    "blockPosition": "middle"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "compact",
+    "purpose": "faq",
+    "imagePattern": "noimg"
+  },
+  "contentPattern": {
+    "structure": "question label + answer body (per row)",
+    "buttonCount": 0,
+    "imageCount": 0
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "FAQ sections",
+      "question-and-answer content",
+      "collapsible topic lists"
+    ],
+    "notSuitableFor": [
+      "content that must be fully visible",
+      "single short answer"
+    ]
+  },
+  "notes": "Block Collection Accordion block, not previously present in the project. Added at base name; 'Quick Answers' (homepage) and faq.html full FAQ lists both use the 'faq' class modifier.",
+  "usage": {
+    "pagesUsing": ["/index", "/faq"],
+    "reuseCount": 2,
+    "lastUsed": "2026-07-15T13:10:00.000Z"
+  }
+}

@@ -1,0 +1,99 @@
+/*
+ * Accordion Block (FAQ)
+ * WKND "Quick Answers" (homepage) and full FAQ page.
+ * Values extracted from source computed styles (.faq-item / .faq-question /
+ * .faq-icon / .faq-answer). Bordered rounded rows, question button with an
+ * amber "+" that rotates to "x" on open, and an animated answer reveal.
+ */
+
+.accordion .accordion-item {
+  margin-bottom: 12px;
+  border: 1px solid #ddd8cf;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+
+.accordion .accordion-item:hover {
+  border-color: var(--accent-color);
+}
+
+/* question row (button) */
+.accordion .accordion-item-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  padding: 16px 24px;
+  background: none;
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.accordion .accordion-item-label:hover {
+  background-color: var(--light-color);
+}
+
+.accordion .accordion-item-label-text {
+  flex: 1;
+}
+
+.accordion .accordion-item-label-text p {
+  margin: 0;
+}
+
+/* +/x icon */
+.accordion .accordion-item-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-left: 16px;
+  color: var(--accent-color);
+  font-size: 20px;
+  line-height: 1;
+  transition: transform 0.3s;
+}
+
+.accordion .accordion-item-icon::before {
+  content: '+';
+}
+
+.accordion .accordion-item.is-open .accordion-item-icon {
+  transform: rotate(45deg);
+}
+
+/* answer body */
+.accordion .accordion-item-body {
+  max-height: 0;
+  padding: 0 24px;
+  overflow: hidden;
+  color: #3d4f45;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  line-height: 1.7;
+  transition: max-height 0.35s, padding 0.35s;
+}
+
+.accordion .accordion-item.is-open .accordion-item-body {
+  max-height: 30rem;
+  padding: 16px 24px;
+}
+
+.accordion .accordion-item-body p {
+  margin: 0;
+}
+
+.accordion .accordion-item-body p + p {
+  margin-top: 0.8em;
+}
